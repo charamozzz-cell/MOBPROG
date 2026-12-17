@@ -1,8 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:ramos_mobprog/constants.dart';
 import 'package:ramos_mobprog/screens/newsfeed_screen.dart';
+import 'package:ramos_mobprog/screens/profile_screen.dart';
 import 'package:ramos_mobprog/widgets/custom_text.dart';
+import 'package:ramos_mobprog/widgets/notification_widget.dart';
+
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -44,9 +48,47 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: <Widget>[
           const NewsfeedScreen(),
-          Center(
-            child: Text('Profile'),
+          ListView(
+            children: const [
+              NotificationWidget(
+                userName: 'Big Show',
+                message: 'liked your post.',
+                date: 'Today',
+                profile: 'assets/images/cap.jpg',
+              ),
+              NotificationWidget(
+                userName: 'John Cena',
+                message: 'commented on your post.',
+                date: 'Today',
+                profile: 'assets/images/avatar.jpg',
+              ),
+              NotificationWidget(
+                userName: 'Roman Reigns',
+                message: 'liked your photo.',
+                date: 'Today',
+                profile: 'assets/images/pete.jpg',
+              ),
+              NotificationWidget(
+                userName: 'Brock Lesnar',
+                message: 'shared your post.',
+                date: 'Today',
+                profile: 'assets/images/bw-avatar.jpg',
+              ),
+              NotificationWidget(
+                userName: 'Edge',
+                message: 'liked your post.',
+                date: 'Today',
+                profile: 'assets/images/thor-avatar.jpg',
+              ),
+              NotificationWidget(
+                userName: 'The Rock',
+                message: 'commented on your post.',
+                date: 'Yesterday',
+                profile: 'assets/images/bb-avatar.jpg',
+              ),
+            ],
           ),
+          const ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
